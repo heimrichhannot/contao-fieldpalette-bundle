@@ -138,6 +138,7 @@ table.tl_fieldpalette_wizard.dataTable.order-column.hover tbody tr:hover > :is(.
 
 .tl_fieldpalette_wrapper .dataTables_wrapper .dataTables_paginate .paginate_button.current {
     background: var(--form-button, #fff);
+    color: var(--text, #222) !important;
     border-color: var(--form-border, #aaa);
 }
 
