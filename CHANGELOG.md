@@ -2,6 +2,8 @@
 All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
+
+## [0.7.19] - 2026-12-01
 - Fixed: poor contrast in FieldPalette tables in Contao’s dark mode
 
 ## [0.7.18] - 2026-03-30
