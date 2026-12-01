@@ -1,6 +1,9 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+- Fixed: poor contrast in FieldPalette tables in Contao’s dark mode
+
 ## [0.7.18] - 2026-03-30
 - Fixed: exception on errors at cache warmup
 

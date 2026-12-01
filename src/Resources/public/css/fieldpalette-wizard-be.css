@@ -45,7 +45,8 @@
     width: 100%;
     height: 100%;
     background-color: rgba(255, 255, 255, .8);
-    border: 1px solid #fff;
+    background-color: color-mix(in srgb, var(--content-bg, #fff) 80%, transparent);
+    border: 1px solid var(--border, #fff);
     z-index: 1;
     text-align: center;
     display: none;
@@ -89,27 +90,34 @@
     color: var(--text, #333333);
 }
 
-.tl_fieldpalette_wrapper table.dataTable.stripe tbody tr.odd,
-.tl_fieldpalette_wrapper table.dataTable.display tbody tr.odd
-{
+table.tl_fieldpalette_wizard.dataTable.stripe tbody tr.odd,
+table.tl_fieldpalette_wizard.dataTable.display tbody tr.odd {
     background-color: var(--table-odd, #eaeaec);
 }
 
-.tl_fieldpalette_wrapper table.dataTable.stripe tbody tr.even,
-.tl_fieldpalette_wrapper table.dataTable.display tbody tr.even
-{
+table.tl_fieldpalette_wizard.dataTable.stripe tbody tr.even,
+table.tl_fieldpalette_wizard.dataTable.display tbody tr.even {
     background-color: var(--table-even, #fff);
 }
 
-.tl_fieldpalette_wrapper table.dataTable.display tbody tr.odd>.sorting_1,
-.tl_fieldpalette_wrapper table.dataTable.order-column.stripe tbody tr.odd>.sorting_1
-{
-    background-color: var(--table-nb-odd, #f1f1f1);
+table.tl_fieldpalette_wizard.dataTable.display tbody tr.odd > :is(.sorting_1, .sorting_2, .sorting_3),
+table.tl_fieldpalette_wizard.dataTable.order-column.stripe tbody tr.odd > :is(.sorting_1, .sorting_2, .sorting_3) {
+    background-color: var(--table-nb-odd, var(--table-odd, #f1f1f1));
 }
-.tl_fieldpalette_wrapper table.dataTable.display tbody tr.even>.sorting_1,
-.tl_fieldpalette_wrapper table.dataTable.order-column.stripe tbody tr.even>.sorting_1
-{
-    background-color: var(--table-nb-even, #eaedf1);
+
+table.tl_fieldpalette_wizard.dataTable.display tbody tr.even > :is(.sorting_1, .sorting_2, .sorting_3),
+table.tl_fieldpalette_wizard.dataTable.order-column.stripe tbody tr.even > :is(.sorting_1, .sorting_2, .sorting_3) {
+    background-color: var(--table-nb-even, var(--table-even, #eaedf1));
+}
+
+table.tl_fieldpalette_wizard.dataTable.display tbody tr:hover,
+table.tl_fieldpalette_wizard.dataTable.hover tbody tr:hover {
+    background-color: var(--hover-row, #f5f5f5);
+}
+
+table.tl_fieldpalette_wizard.dataTable.display tbody tr:hover > :is(.sorting_1, .sorting_2, .sorting_3),
+table.tl_fieldpalette_wizard.dataTable.order-column.hover tbody tr:hover > :is(.sorting_1, .sorting_2, .sorting_3) {
+    background-color: inherit;
 }
 
 .tl_fieldpalette_wrapper table.dataTable.no-footer,
@@ -120,15 +128,24 @@
     border-color: var(--border, #111111);
 }
 
+.tl_fieldpalette_wrapper .dataTables_wrapper .dataTables_paginate .paginate_button {
+    color: var(--text, #222) !important;
+}
+
+.tl_fieldpalette_wrapper .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+    color: var(--gray, #666) !important;
+}
+
 .tl_fieldpalette_wrapper .dataTables_wrapper .dataTables_paginate .paginate_button.current {
     background: var(--form-button, #fff);
-    color: var(--text, #222) !important;
     border-color: var(--form-border, #aaa);
 }
 
-.tl_fieldpalette_wrapper .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+.tl_fieldpalette_wrapper .dataTables_wrapper .dataTables_paginate .paginate_button:not(.disabled):hover {
     background: var(--form-button-hover, #f6f6f6);
+    border-color: var(--form-border, #aaa);
 }
-.tl_fieldpalette_wrapper .dataTables_wrapper .dataTables_paginate .paginate_button.current:active {
+
+.tl_fieldpalette_wrapper .dataTables_wrapper .dataTables_paginate .paginate_button:not(.disabled):active {
     background: var(--form-button-active, #f9f9f9);
 }
